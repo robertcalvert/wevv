@@ -36,14 +36,14 @@ export class InputBuilder extends ContainerBuilder<"input"> {
         super("input");
     }
 
-    // Specifies the type of input to display
-    type(value: Maybe<InputType>): this {
-        return this.attribute("type", value);
-    }
-
     // Specifies the name of the input
     name(value: Maybe<string>): this {
         return this.attribute("name", value);
+    }
+
+    // Specifies the type of input to display
+    type(value: Maybe<InputType>): this {
+        return this.attribute("type", value);
     }
 
     // Specifies the value of an input

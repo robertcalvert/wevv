@@ -11,6 +11,7 @@ import { HtmlBuilder } from "../builders/document.js";
 import { AnchorBuilder } from "../builders/text.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
+import { FormBuilder } from "../builders/form.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -45,6 +46,9 @@ export const w = {
     // Separators
     get br() { return new ElementBuilder("br"); },
     get hr() { return new ElementBuilder("hr"); },
+
+    // Forms
+    get form() { return new FormBuilder(); },
 
     // Inputs
     get input() { return new InputBuilder(); },
