@@ -1,7 +1,6 @@
 // Copyright (c) Robert Calvert. MIT License.
 // See LICENSE file in the project root for full license information.
 
-import type { HtmlTag } from "../core/tags.js";
 import type { ElementNode } from "../core/node.js";
 import type { AttributeInput, Attributes } from "../core/attributes.js";
 
@@ -16,7 +15,7 @@ export type ClassValue = Maybe<
 >;
 
 // Base builder for individual elements
-export class ElementBuilder<T extends HtmlTag> implements ElementNode {
+export class ElementBuilder<T extends string> implements ElementNode {
     // Attributes assigned to this element
     protected attrs: Attributes = {};
 
