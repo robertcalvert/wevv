@@ -7,9 +7,10 @@ import { ContainerBuilder } from "../builders/container.js";
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
 
-import { AnchorBuilder } from "../builders/text.js";
 import { HtmlBuilder } from "../builders/document.js";
+import { AnchorBuilder } from "../builders/text.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
+import { InputBuilder } from "../builders/inputs.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -44,6 +45,9 @@ export const w = {
     // Separators
     get br() { return new ElementBuilder("br"); },
     get hr() { return new ElementBuilder("hr"); },
+
+    // Inputs
+    get input() { return new InputBuilder(); },
 
     // Trusted raw HTML
     raw: (html: string) => new RawBuilder(html)

@@ -13,5 +13,8 @@ export type { ClassValue } from "./builders/element.js"
 // Export the type representing valid ordered list numbering styles
 export type { OrderedListType } from "./builders/lists.js"
 
+// Export the type representing valid input types
+export type { InputType } from "./builders/inputs.js";
+
 // Export the Maybe utility type for optionally omitted values
 export type { Maybe } from "./core/maybe.js"
