@@ -76,7 +76,9 @@ export class ElementBuilder<T extends string> implements ElementNode {
         }
 
         // Store the attribute value
-        this.attrs[name] = value;
+        this.attrs[name] = typeof value === "number"
+            ? String(value)
+            : value;
 
         return this;
     }

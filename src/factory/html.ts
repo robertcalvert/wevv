@@ -4,11 +4,12 @@
 import { ElementBuilder } from "../builders/element.js";
 import { ContainerBuilder } from "../builders/container.js";
 
-import { HtmlBuilder } from "../builders/document.js";
-import { AnchorBuilder } from "../builders/text.js";
-
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
+
+import { AnchorBuilder } from "../builders/text.js";
+import { HtmlBuilder } from "../builders/document.js";
+import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -34,6 +35,11 @@ export const w = {
     get h4() { return new ContainerBuilder("h4"); },
     get h5() { return new ContainerBuilder("h5"); },
     get h6() { return new ContainerBuilder("h6"); },
+
+    // Lists
+    get ol() { return new OrderedListBuilder(); },
+    get ul() { return new ContainerBuilder("ul"); },
+    get li() { return new ListItemBuilder(); },
 
     // Separators
     get br() { return new ElementBuilder("br"); },

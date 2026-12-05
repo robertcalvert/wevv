@@ -13,6 +13,7 @@ export type Attributes = Record<string, AttributeValue>;
 export type AttributeInput =
     | AttributeValue
     | false
+    | number
     | null
     | undefined
     | string[];
