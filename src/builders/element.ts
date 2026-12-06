@@ -32,6 +32,11 @@ export class ElementBuilder<T extends string> implements ElementNode {
         return this.attribute("lang", value);
     }
 
+    // Specifies an inline CSS style for an element
+    style(value: Maybe<string>): this {
+        return this.attribute("style", value);
+    }
+
     // Specifies one or more class names for an element
     class(...values: ClassValue[]): this {
         // Collect valid class names into a flat array
