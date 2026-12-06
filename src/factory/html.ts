@@ -32,6 +32,7 @@ export const w = {
     // Text
     get a() { return new AnchorBuilder(); },
     get p() { return new ContainerBuilder("p"); },
+    get i() { return new ContainerBuilder("i"); },
     get span() { return new ContainerBuilder("span"); },
 
     // Headings
