@@ -20,6 +20,7 @@ export const w = {
     get html() { return new HtmlBuilder(); },
     get head() { return new ContainerBuilder("head"); },
     get title() { return new ContainerBuilder("title"); },
+    get style() { return new ContainerBuilder("style"); },
     get body() { return new ContainerBuilder("body"); },
 
     // Structural
