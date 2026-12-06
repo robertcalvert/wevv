@@ -3,7 +3,7 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
+import { ElementBuilder } from "./element.js";
 
 // Represents the valid input types
 export type InputType =
@@ -31,7 +31,7 @@ export type InputType =
     | "week";
 
 // Builder for input elements
-export class InputBuilder extends ContainerBuilder<"input"> {
+export class InputBuilder extends ElementBuilder<"input"> {
     constructor() {
         super("input");
     }
