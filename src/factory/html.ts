@@ -7,6 +7,8 @@ import { ContainerBuilder } from "../builders/container.js";
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
 
+import { TAG_NAME } from "../core/node.js";
+
 import { HtmlBuilder, MetaBuilder } from "../builders/document.js";
 import { AnchorBuilder, LinkBuilder } from "../builders/links.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
@@ -64,6 +66,15 @@ export const w = {
 
     // Scripts
     get script() { return new ScriptBuilder(); },
+
+    // Custom elements
+    tag: (name: string) => {
+        if (!TAG_NAME.test(name)) {
+            throw new Error(`Invalid HTML tag name: ${name}`);
+        }
+
+        return new ContainerBuilder(name.toLowerCase());
+    },
 
     // Trusted raw HTML
     raw: (html: string) => new RawBuilder(html)

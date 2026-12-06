@@ -7,9 +7,7 @@ import type { AttributeInput, Attributes } from "../core/attributes.js";
 import type { Maybe } from "../core/maybe.js";
 
 import { renderElement } from "../renderer/element.js";
-
-// Regular expression used to validate HTML attribute names
-const ATTRIBUTE_NAME = /^[a-zA-Z_][a-zA-Z0-9:._-]*$/;
+import { ATTRIBUTE_NAME } from "../core/attributes.js";
 
 // Supported class name values (can be omitted)
 export type ClassValue = Maybe<
@@ -68,10 +66,7 @@ export class ElementBuilder<T extends string> implements ElementNode {
             throw new Error(`Invalid HTML attribute name: ${name}`);
         }
 
-        // Normalize the attribute name to lowercase
-        name = name.toLowerCase();
-
-        return this.attribute(name, value);
+        return this.attribute(name.toLowerCase(), value);
     }
 
     // Sets an attribute on the element

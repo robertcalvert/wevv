@@ -3,6 +3,9 @@
 
 import type { Maybe } from "./maybe.js";
 
+// Regular expression used to validate HTML tag names
+export const TAG_NAME = /^[a-zA-Z][a-zA-Z0-9-]*$/;
+
 // Represents an HTML element that can be rendered
 export interface ElementNode {
     render(): string;
