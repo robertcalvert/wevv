@@ -13,6 +13,7 @@ import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
 import { FormBuilder } from "../builders/form.js";
 import { ImageBuilder } from "../builders/media.js";
+import { ScriptBuilder } from "../builders/scripts.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -58,6 +59,9 @@ export const w = {
 
     // Media
     get img() { return new ImageBuilder(); },
+
+    // Scripts
+    get script() { return new ScriptBuilder(); },
 
     // Trusted raw HTML
     raw: (html: string) => new RawBuilder(html)
