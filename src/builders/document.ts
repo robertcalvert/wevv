@@ -18,6 +18,57 @@ export class HtmlBuilder extends ContainerBuilder<"html"> {
     }
 }
 
+// Standard HTML metadata names
+export type MetaName =
+    | "application-name"
+    | "author"
+    | "color-scheme"
+    | "creator"
+    | "description"
+    | "generator"
+    | "googlebot"
+    | "keywords"
+    | "publisher"
+    | "referrer"
+    | "robots"
+    | "theme-color"
+    | "viewport";
+
+// Standard HTTP-equivalent metadata values
+export type MetaHttpEquiv =
+    | "content-security-policy"
+    | "content-type"
+    | "default-style"
+    | "refresh";
+
+// Builder for meta elements
+export class MetaBuilder extends ElementBuilder<"meta"> {
+    constructor() {
+        super("meta");
+    }
+
+    // Specifies a name for the metadata
+    name(value: Maybe<MetaName>): this {
+        return this.attribute("name", value);
+    }
+
+    // Specifies the character encoding for the HTML document
+    charset(value: Maybe<string>): this {
+        return this.attribute("charset", value);
+    }
+
+    // Specifies the value associated with the http-equiv or name attribute
+    content(value: Maybe<string>): this {
+        return this.attribute("content", value);
+    }
+
+    // Provides an HTTP header for the information/value of the content attribute
+    httpEquiv(value: Maybe<MetaHttpEquiv>): this {
+        return this.attribute("http-equiv", value);
+    }
+
+}
+
 // Builder for link elements
 export class LinkBuilder extends ElementBuilder<"link"> {
     constructor() {

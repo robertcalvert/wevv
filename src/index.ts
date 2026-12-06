@@ -11,3 +11,4 @@ export type { OrderedListType } from "./builders/lists.js";
 export type { InputType } from "./builders/inputs.js";
 export type { FormMethodType, FormEncodingType } from "./builders/form.js";
 export type { ImageLoadingType } from "./builders/media.js";
+export type { MetaName, MetaHttpEquiv } from "./builders/document.js";

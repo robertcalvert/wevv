@@ -7,7 +7,7 @@ import { ContainerBuilder } from "../builders/container.js";
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
 
-import { HtmlBuilder, LinkBuilder } from "../builders/document.js";
+import { HtmlBuilder, MetaBuilder, LinkBuilder } from "../builders/document.js";
 import { AnchorBuilder } from "../builders/text.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
@@ -20,6 +20,7 @@ export const w = {
     // Document
     get html() { return new HtmlBuilder(); },
     get head() { return new ContainerBuilder("head"); },
+    get meta() { return new MetaBuilder; },
     get title() { return new ContainerBuilder("title"); },
     get style() { return new ContainerBuilder("style"); },
     get link() { return new LinkBuilder(); },
