@@ -3,7 +3,7 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
+import { ElementBuilder } from "./element.js";
 
 // Represents the image loading behavior
 export type ImageLoadingType =
@@ -11,7 +11,7 @@ export type ImageLoadingType =
     | "lazy";                   // Defers loading until the image approaches the viewport
 
 // Builder for image elements
-export class ImageBuilder extends ContainerBuilder<"img"> {
+export class ImageBuilder extends ElementBuilder<"img"> {
     constructor() {
         super("img");
     }
