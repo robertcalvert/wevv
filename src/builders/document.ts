@@ -68,20 +68,3 @@ export class MetaBuilder extends ElementBuilder<"meta"> {
     }
 
 }
-
-// Builder for link elements
-export class LinkBuilder extends ElementBuilder<"link"> {
-    constructor() {
-        super("link");
-    }
-
-    // Specifies the relationship between the current document and the linked resource
-    rel(value: Maybe<string>): this {
-        return this.attribute("rel", value);
-    }
-
-    // Specifies the location of the linked resource
-    href(value: Maybe<string>): this {
-        return this.attribute("href", value);
-    }
-}

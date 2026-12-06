@@ -7,8 +7,8 @@ import { ContainerBuilder } from "../builders/container.js";
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
 
-import { HtmlBuilder, MetaBuilder, LinkBuilder } from "../builders/document.js";
-import { AnchorBuilder } from "../builders/text.js";
+import { HtmlBuilder, MetaBuilder } from "../builders/document.js";
+import { AnchorBuilder, LinkBuilder } from "../builders/links.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
 import { FormBuilder } from "../builders/form.js";

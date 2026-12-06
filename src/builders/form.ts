@@ -5,6 +5,8 @@ import type { Maybe } from "../core/maybe.js";
 
 import { ContainerBuilder } from "./container.js";
 
+import type { Target } from "./links.js";
+
 // Represents the form submission methods
 export type FormMethodType =
     | "get"                                 // Appends form data to the URL as query parameters
@@ -47,5 +49,10 @@ export class FormBuilder extends ContainerBuilder<"form"> {
     // Specifies that the form should not be validated when submitted
     novalidate(value: Maybe<boolean> = true): this {
         return this.attribute("novalidate", value);
+    }
+
+    // Specifies where to display the response that is received after submitting the form
+    target(value: Maybe<Target>): this {
+        return this.attribute("target", value);
     }
 }

@@ -1,0 +1,48 @@
+// Copyright (c) Robert Calvert. MIT License.
+// See LICENSE file in the project root for full license information.
+
+import type { Maybe } from "../core/maybe.js";
+
+import { ContainerBuilder } from "./container.js";
+import { ElementBuilder } from "./element.js";
+
+// Standard browsing context targets
+export type Target =
+    | "_blank"      // A new browsing context or tab
+    | "_parent"     // The parent browsing context
+    | "_self"       // The current browsing context
+    | "_top";       // The topmost browsing context
+
+// Builder for anchor elements
+export class AnchorBuilder extends ContainerBuilder<"a"> {
+    constructor() {
+        super("a");
+    }
+
+    // Specifies the URL of the page the link goes to
+    href(value: Maybe<string>): this {
+        return this.attribute("href", value)
+    }
+
+    // Specifies where to open the linked document
+    target(value: Maybe<Target>): this {
+        return this.attribute("target", value);
+    }
+}
+
+// Builder for link elements
+export class LinkBuilder extends ElementBuilder<"link"> {
+    constructor() {
+        super("link");
+    }
+
+    // Specifies the relationship between the current document and the linked resource
+    rel(value: Maybe<string>): this {
+        return this.attribute("rel", value);
+    }
+
+    // Specifies the location of the linked resource
+    href(value: Maybe<string>): this {
+        return this.attribute("href", value);
+    }
+}
