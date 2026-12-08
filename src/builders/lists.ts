@@ -3,7 +3,7 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
+import { StandardElementBuilder } from "./element.js";
 
 // Represents the valid numbering styles for ordered lists
 export type OrderedListType =
@@ -14,7 +14,7 @@ export type OrderedListType =
     | "I";
 
 // Builder for ordered list elements
-export class OrderedListBuilder extends ContainerBuilder<"ol"> {
+export class OrderedListBuilder extends StandardElementBuilder<"ol"> {
     constructor() {
         super("ol");
     }
@@ -36,7 +36,7 @@ export class OrderedListBuilder extends ContainerBuilder<"ol"> {
 }
 
 // Builder for list item elements
-export class ListItemBuilder extends ContainerBuilder<"li"> {
+export class ListItemBuilder extends StandardElementBuilder<"li"> {
     constructor() {
         super("li");
     }

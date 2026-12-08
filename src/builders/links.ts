@@ -3,8 +3,7 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
-import { ElementBuilder } from "./element.js";
+import { StandardElementBuilder, VoidElementBuilder } from "./element.js";
 
 // Standard browsing context targets
 export type Target =
@@ -14,7 +13,7 @@ export type Target =
     | "_top";       // The topmost browsing context
 
 // Builder for anchor elements
-export class AnchorBuilder extends ContainerBuilder<"a"> {
+export class AnchorBuilder extends StandardElementBuilder<"a"> {
     constructor() {
         super("a");
     }
@@ -31,7 +30,7 @@ export class AnchorBuilder extends ContainerBuilder<"a"> {
 }
 
 // Builder for link elements
-export class LinkBuilder extends ElementBuilder<"link"> {
+export class LinkBuilder extends VoidElementBuilder<"link"> {
     constructor() {
         super("link");
     }

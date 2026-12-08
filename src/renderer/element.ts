@@ -14,8 +14,3 @@ export function renderOpeningTag(tag: string, attrs: Attributes): string {
 export function renderClosingTag(tag: string): string {
     return `</${tag}>`;
 }
-
-// Renders an HTML elements opening tag
-export function renderElement(tag: string, attrs: Attributes): string {
-    return renderOpeningTag(tag, attrs);
-}

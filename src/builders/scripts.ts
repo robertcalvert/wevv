@@ -3,10 +3,10 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
+import { StandardElementBuilder } from "./element.js";
 
 // Builder for script elements
-export class ScriptBuilder extends ContainerBuilder<"script"> {
+export class ScriptBuilder extends StandardElementBuilder<"script"> {
     constructor() {
         super("script");
     }

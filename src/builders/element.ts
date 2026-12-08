@@ -1,13 +1,16 @@
 // Copyright (c) Robert Calvert. MIT License.
 // See LICENSE file in the project root for full license information.
 
-import type { ElementNode } from "../core/node.js";
+import type { ElementNode, ElementChild } from "../core/node.js";
 import type { AttributeInput, Attributes } from "../core/attributes.js";
 
 import type { Maybe } from "../core/maybe.js";
 
-import { renderElement } from "../renderer/element.js";
 import { ATTRIBUTE_NAME } from "../core/attributes.js";
+import { isElementNode } from "../core/node.js";
+
+import { renderClosingTag, renderOpeningTag } from "../renderer/element.js";
+import { renderChildren } from "../renderer/children.js";
 
 // Supported class name values (can be omitted)
 export type ClassValue = Maybe<
@@ -15,8 +18,8 @@ export type ClassValue = Maybe<
     | ClassValue[]
 >;
 
-// Base builder for individual elements
-export class ElementBuilder<T extends string> implements ElementNode {
+// Base builder for elements, providing shared functionality
+export abstract class ElementBuilder<T extends string> implements ElementNode {
     // Attributes assigned to this element
     protected attrs: Attributes = {};
 
@@ -99,8 +102,50 @@ export class ElementBuilder<T extends string> implements ElementNode {
         return this;
     }
 
-    // Renders the element's opening HTML tag
-    render(): string {
-        return renderElement(this.tag, this.attrs);
+    // Renders the element
+    abstract render(): string;
+
+}
+
+// Builder for void elements, which cannot contain child nodes
+export class VoidElementBuilder<T extends string> extends ElementBuilder<T> {
+    // Renders the void element (opening tag only)
+    override render(): string {
+        return renderOpeningTag(this.tag, this.attrs);
+    }
+}
+
+// Builder for elements that can contain child nodes
+export class StandardElementBuilder<T extends string> extends ElementBuilder<T> {
+    // Child nodes belonging to this element
+    protected children: ElementChild[] = [];
+
+    // Adds child nodes to the container
+    append(...children: ElementChild[]): this {
+        appendChildren(this.children, children);
+        return this;
+    }
+
+    // Renders the opening tag, children and closing tag
+    override render(): string {
+        return (
+            renderOpeningTag(this.tag, this.attrs) +
+            renderChildren(this.children) +
+            renderClosingTag(this.tag)
+        );
+    }
+}
+
+// Adds child nodes to a target collection
+export function appendChildren(target: ElementChild[], children: readonly ElementChild[]): void {
+    for (const child of children) {
+        if (child === false || child == null) continue; // Drop conditionals
+
+        if (Array.isArray(child)) {
+            appendChildren(target, child); // Recurse into nested arrays
+            continue;
+        }
+
+        target.push(isElementNode(child) ? child : String(child));
     }
 }

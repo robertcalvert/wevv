@@ -1,8 +1,7 @@
 // Copyright (c) Robert Calvert. MIT License.
 // See LICENSE file in the project root for full license information.
 
-import { ElementBuilder } from "../builders/element.js";
-import { ContainerBuilder } from "../builders/container.js";
+import { StandardElementBuilder, VoidElementBuilder } from "../builders/element.js";
 
 import { FragmentBuilder } from "../builders/structural.js";
 import { RawBuilder } from "../builders/raw.js";
@@ -21,39 +20,39 @@ import { ScriptBuilder } from "../builders/scripts.js";
 export const w = {
     // Document
     get html() { return new HtmlBuilder(); },
-    get head() { return new ContainerBuilder("head"); },
+    get head() { return new StandardElementBuilder("head"); },
     get meta() { return new MetaBuilder; },
-    get title() { return new ContainerBuilder("title"); },
-    get style() { return new ContainerBuilder("style"); },
+    get title() { return new StandardElementBuilder("title"); },
+    get style() { return new StandardElementBuilder("style"); },
     get link() { return new LinkBuilder(); },
-    get body() { return new ContainerBuilder("body"); },
+    get body() { return new StandardElementBuilder("body"); },
 
     // Structural
     get fragment() { return new FragmentBuilder(); },
-    get div() { return new ContainerBuilder("div"); },
+    get div() { return new StandardElementBuilder("div"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
-    get p() { return new ContainerBuilder("p"); },
-    get i() { return new ContainerBuilder("i"); },
-    get span() { return new ContainerBuilder("span"); },
+    get p() { return new StandardElementBuilder("p"); },
+    get i() { return new StandardElementBuilder("i"); },
+    get span() { return new StandardElementBuilder("span"); },
 
     // Headings
-    get h1() { return new ContainerBuilder("h1"); },
-    get h2() { return new ContainerBuilder("h2"); },
-    get h3() { return new ContainerBuilder("h3"); },
-    get h4() { return new ContainerBuilder("h4"); },
-    get h5() { return new ContainerBuilder("h5"); },
-    get h6() { return new ContainerBuilder("h6"); },
+    get h1() { return new StandardElementBuilder("h1"); },
+    get h2() { return new StandardElementBuilder("h2"); },
+    get h3() { return new StandardElementBuilder("h3"); },
+    get h4() { return new StandardElementBuilder("h4"); },
+    get h5() { return new StandardElementBuilder("h5"); },
+    get h6() { return new StandardElementBuilder("h6"); },
 
     // Lists
     get ol() { return new OrderedListBuilder(); },
-    get ul() { return new ContainerBuilder("ul"); },
+    get ul() { return new StandardElementBuilder("ul"); },
     get li() { return new ListItemBuilder(); },
 
     // Separators
-    get br() { return new ElementBuilder("br"); },
-    get hr() { return new ElementBuilder("hr"); },
+    get br() { return new VoidElementBuilder("br"); },
+    get hr() { return new VoidElementBuilder("hr"); },
 
     // Forms
     get form() { return new FormBuilder(); },
@@ -73,7 +72,7 @@ export const w = {
             throw new Error(`Invalid HTML tag name: ${name}`);
         }
 
-        return new ContainerBuilder(name.toLowerCase());
+        return new StandardElementBuilder(name.toLowerCase());
     },
 
     // Trusted raw HTML

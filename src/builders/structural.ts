@@ -4,7 +4,7 @@
 import type { ElementNode } from "../core/node.js";
 import type { ElementChild } from "../core/node.js";
 
-import { appendChildren } from "./container.js";
+import { appendChildren } from "./element.js";
 
 import { renderChildren } from "../renderer/children.js";
 

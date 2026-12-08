@@ -3,7 +3,7 @@
 
 import type { Maybe } from "../core/maybe.js";
 
-import { ContainerBuilder } from "./container.js";
+import { StandardElementBuilder } from "./element.js";
 
 import type { Target } from "./links.js";
 
@@ -20,7 +20,7 @@ export type FormEncodingType =
     | "text/plain";                         // Plain-text encoding (not recommended)
 
 // Builder for form elements
-export class FormBuilder extends ContainerBuilder<"form"> {
+export class FormBuilder extends StandardElementBuilder<"form"> {
     constructor() {
         super("form");
     }

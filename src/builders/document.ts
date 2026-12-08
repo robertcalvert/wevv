@@ -1,13 +1,12 @@
 // Copyright (c) Robert Calvert. MIT License.
 // See LICENSE file in the project root for full license information.
 
-import { ContainerBuilder } from "./container.js";
-import { ElementBuilder } from "./element.js";
+import { StandardElementBuilder, VoidElementBuilder } from "./element.js";
 
 import type { Maybe } from "../core/maybe.js";
 
 // Builder for the HTML element
-export class HtmlBuilder extends ContainerBuilder<"html"> {
+export class HtmlBuilder extends StandardElementBuilder<"html"> {
     constructor() {
         super("html");
     }
@@ -42,7 +41,7 @@ export type MetaHttpEquiv =
     | "refresh";
 
 // Builder for meta elements
-export class MetaBuilder extends ElementBuilder<"meta"> {
+export class MetaBuilder extends VoidElementBuilder<"meta"> {
     constructor() {
         super("meta");
     }
