@@ -32,6 +32,7 @@ export const w = {
     get div() { return new StandardElementBuilder("div"); },
     get main() { return new StandardElementBuilder("main"); },
     get section() { return new StandardElementBuilder("section"); },
+    get header() { return new StandardElementBuilder("header"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
