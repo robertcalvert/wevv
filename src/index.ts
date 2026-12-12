@@ -4,7 +4,7 @@
 export { w } from "./factory/html.js";
 
 export type { Maybe } from "./core/maybe.js";
-export type { ElementChild } from "./core/node.js";
+export type { ElementNode, ElementChild } from "./core/node.js";
 
 export type { ClassValue } from "./builders/element.js";
 export type { OrderedListType } from "./builders/lists.js";
