@@ -37,6 +37,7 @@ export const w = {
     get aside() { return new StandardElementBuilder("aside"); },
     get article() { return new StandardElementBuilder("article"); },
     get nav() { return new StandardElementBuilder("nav"); },
+    get address() { return new StandardElementBuilder("address"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
