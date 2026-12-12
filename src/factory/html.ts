@@ -34,6 +34,7 @@ export const w = {
     get section() { return new StandardElementBuilder("section"); },
     get header() { return new StandardElementBuilder("header"); },
     get footer() { return new StandardElementBuilder("footer"); },
+    get aside() { return new StandardElementBuilder("aside"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
