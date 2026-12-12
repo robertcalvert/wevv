@@ -33,6 +33,7 @@ export const w = {
     get main() { return new StandardElementBuilder("main"); },
     get section() { return new StandardElementBuilder("section"); },
     get header() { return new StandardElementBuilder("header"); },
+    get footer() { return new StandardElementBuilder("footer"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
