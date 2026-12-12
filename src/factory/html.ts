@@ -31,6 +31,7 @@ export const w = {
     get fragment() { return new FragmentBuilder(); },
     get div() { return new StandardElementBuilder("div"); },
     get main() { return new StandardElementBuilder("main"); },
+    get section() { return new StandardElementBuilder("section"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
