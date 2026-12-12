@@ -47,6 +47,7 @@ export const w = {
     get strong() { return new StandardElementBuilder("strong"); },
     get em() { return new StandardElementBuilder("em"); },
     get pre() { return new StandardElementBuilder("pre"); },
+    get code() { return new StandardElementBuilder("code"); },
 
     // Headings
     get h1() { return new StandardElementBuilder("h1"); },
