@@ -45,6 +45,7 @@ export const w = {
     get i() { return new StandardElementBuilder("i"); },
     get span() { return new StandardElementBuilder("span"); },
     get strong() { return new StandardElementBuilder("strong"); },
+    get em() { return new StandardElementBuilder("em"); },
 
     // Headings
     get h1() { return new StandardElementBuilder("h1"); },
