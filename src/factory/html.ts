@@ -30,6 +30,7 @@ export const w = {
     // Structural
     get fragment() { return new FragmentBuilder(); },
     get div() { return new StandardElementBuilder("div"); },
+    get main() { return new StandardElementBuilder("main"); },
 
     // Text
     get a() { return new AnchorBuilder(); },
