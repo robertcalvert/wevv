@@ -5,6 +5,8 @@ import type { Maybe, MaybeArray } from "../core/maybe.js";
 
 import { StandardElementBuilder } from "./element.js";
 
+import type { CrossOrigin } from "../types/attributes.js";
+
 // Builder for script elements
 export class ScriptBuilder extends StandardElementBuilder<"script"> {
     constructor() {
@@ -19,5 +21,10 @@ export class ScriptBuilder extends StandardElementBuilder<"script"> {
     // Specifies one or more integrity hashes for the linked resource
     integrity(...values: MaybeArray<string>[]): this {
         return this.attribute("integrity", this.flatten(...values));
+    }
+
+    // Specifies the cross-origin request mode
+    crossorigin(value: Maybe<CrossOrigin>): this {
+        return this.attribute("crossorigin", value);
     }
 }

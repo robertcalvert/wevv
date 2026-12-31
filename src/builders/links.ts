@@ -5,6 +5,8 @@ import type { Maybe, MaybeArray } from "../core/maybe.js";
 
 import { StandardElementBuilder, VoidElementBuilder } from "./element.js";
 
+import type { CrossOrigin } from "../types/attributes.js";
+
 // Standard browsing context targets
 export type Target =
     | "_blank"      // A new browsing context or tab
@@ -48,5 +50,10 @@ export class LinkBuilder extends VoidElementBuilder<"link"> {
     // Specifies one or more integrity hashes for the linked resource
     integrity(...values: MaybeArray<string>[]): this {
         return this.attribute("integrity", this.flatten(...values));
+    }
+
+    // Specifies the cross-origin request mode
+    crossorigin(value: Maybe<CrossOrigin>): this {
+        return this.attribute("crossorigin", value);
     }
 }
