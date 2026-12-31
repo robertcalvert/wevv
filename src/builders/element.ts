@@ -30,6 +30,11 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
         return this.attribute("lang", value);
     }
 
+    // Defines the semantic meaning of the elements content
+    role(value: Maybe<string>): this {
+        return this.attribute("role", value);
+    }
+
     // Specifies an inline CSS style for an element
     style(value: Maybe<string>): this {
         return this.attribute("style", value);
