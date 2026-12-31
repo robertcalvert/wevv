@@ -18,6 +18,11 @@ export class ScriptBuilder extends StandardElementBuilder<"script"> {
         return this.attribute("src", value)
     }
 
+    // Specifies the media type of the script
+    type(value: Maybe<string>): this {
+        return this.attribute("type", value)
+    }
+
     // Specifies one or more integrity hashes for the linked resource
     integrity(...values: MaybeArray<string>[]): this {
         return this.attribute("integrity", this.flatten(...values));
