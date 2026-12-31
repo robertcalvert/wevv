@@ -1,7 +1,7 @@
 // Copyright (c) Robert Calvert. MIT License.
 // See LICENSE file in the project root for full license information.
 
-import type { Maybe } from "../core/maybe.js";
+import type { Maybe, MaybeArray } from "../core/maybe.js";
 
 import { StandardElementBuilder } from "./element.js";
 
@@ -14,5 +14,10 @@ export class ScriptBuilder extends StandardElementBuilder<"script"> {
     // Specifies the URL of an external script file
     src(value: Maybe<string>): this {
         return this.attribute("src", value)
+    }
+
+    // Specifies one or more integrity hashes for the linked resource
+    integrity(...values: MaybeArray<string>[]): this {
+        return this.attribute("integrity", this.flatten(...values));
     }
 }
