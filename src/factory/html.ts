@@ -8,7 +8,7 @@ import { RawBuilder } from "../builders/raw.js";
 
 import { TAG_NAME } from "../core/node.js";
 
-import { HtmlBuilder, MetaBuilder } from "../builders/document.js";
+import { HtmlBuilder, MetaBuilder, BodyBuilder } from "../builders/document.js";
 import { AnchorBuilder, LinkBuilder } from "../builders/links.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
@@ -25,7 +25,7 @@ export const w = {
     get title() { return new StandardElementBuilder("title"); },
     get style() { return new StandardElementBuilder("style"); },
     get link() { return new LinkBuilder(); },
-    get body() { return new StandardElementBuilder("body"); },
+    get body() { return new BodyBuilder(); },
 
     // Structural
     get fragment() { return new FragmentBuilder(); },

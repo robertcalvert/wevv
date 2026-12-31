@@ -67,3 +67,10 @@ export class MetaBuilder extends VoidElementBuilder<"meta"> {
     }
 
 }
+
+// Builder for the body element
+export class BodyBuilder extends StandardElementBuilder<"body"> {
+    constructor() {
+        super("body");
+    }
+}

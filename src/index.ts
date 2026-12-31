@@ -15,7 +15,7 @@ export type { MetaName, MetaHttpEquiv } from "./builders/document.js";
 export type { Target } from "./builders/links.js"
 
 export { ElementBuilder, StandardElementBuilder, VoidElementBuilder } from "./builders/element.js"
-export { HtmlBuilder, MetaBuilder } from "./builders/document.js"
+export { HtmlBuilder, MetaBuilder, BodyBuilder } from "./builders/document.js"
 export { FormBuilder } from "./builders/form.js"
 export { InputBuilder } from "./builders/inputs.js"
 export { AnchorBuilder, LinkBuilder } from "./builders/links.js"
