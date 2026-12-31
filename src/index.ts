@@ -3,10 +3,9 @@
 
 export { w } from "./factory/html.js";
 
-export type { Maybe } from "./core/maybe.js";
+export type { Maybe, MaybeArray } from "./core/maybe.js";
 export type { ElementNode, ElementChild } from "./core/node.js";
 
-export type { ClassValue } from "./builders/element.js";
 export type { OrderedListType } from "./builders/lists.js";
 export type { InputType } from "./builders/inputs.js";
 export type { FormMethodType, FormEncodingType } from "./builders/form.js";

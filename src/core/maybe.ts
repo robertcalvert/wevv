@@ -7,3 +7,9 @@ export type Maybe<T> =
     | false
     | null
     | undefined;
+
+// A value of type T that may be an array of recursively nested values
+export type MaybeArray<T> = Maybe<
+    | T
+    | MaybeArray<T>[]
+>;

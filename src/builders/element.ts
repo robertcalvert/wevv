@@ -4,19 +4,13 @@
 import type { ElementNode, ElementChild } from "../core/node.js";
 import type { AttributeInput, Attributes } from "../core/attributes.js";
 
-import type { Maybe } from "../core/maybe.js";
+import type { Maybe, MaybeArray } from "../core/maybe.js";
 
 import { ATTRIBUTE_NAME } from "../core/attributes.js";
 import { isElementNode } from "../core/node.js";
 
 import { renderClosingTag, renderOpeningTag } from "../renderer/element.js";
 import { renderChildren } from "../renderer/children.js";
-
-// Supported class name values (can be omitted)
-export type ClassValue = Maybe<
-    | string
-    | ClassValue[]
->;
 
 // Base builder for elements, providing shared functionality
 export abstract class ElementBuilder<T extends string> implements ElementNode {
@@ -42,12 +36,12 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
     }
 
     // Specifies one or more class names for an element
-    class(...values: ClassValue[]): this {
+    class(...values: MaybeArray<string>[]): this {
         // Collect valid class names into a flat array
         const tokens: string[] = [];
 
         // Recursively process each value
-        const add = (value: ClassValue): void => {
+        const add = (value: MaybeArray<string>): void => {
             if (typeof value === "string") {
                 tokens.push(value);
 
