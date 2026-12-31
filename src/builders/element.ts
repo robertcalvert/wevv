@@ -55,12 +55,14 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
         return this.attribute(name.toLowerCase(), value);
     }
 
-    // Sets an attribute on the element
+    // Sets an attribute on a new element instance
     protected attribute(name: string, value: AttributeInput): this {
+        const clone = this.clone()
+
         // Remove the attribute when the value is null, undefined or false
         if (value == null || value === false) {
-            delete this.attrs[name];
-            return this;
+            delete clone.attrs[name];
+            return clone;
         }
 
         // Join string values into a single space separated string
@@ -72,17 +74,17 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
 
             // Remove the attribute when no valid values remain
             if (!value) {
-                delete this.attrs[name];
-                return this;
+                delete clone.attrs[name];
+                return clone;
             }
         }
 
         // Store the attribute value
-        this.attrs[name] = typeof value === "number"
+        clone.attrs[name] = typeof value === "number"
             ? String(value)
             : value;
 
-        return this;
+        return clone;
     }
 
     // Flattens recursively nested values into a flat array
@@ -109,6 +111,14 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
     // Renders the element
     abstract render(): string;
 
+    // Creates a new instance with an independent attribute collection
+    protected clone(): this {
+        return Object.assign(
+            Object.create(Object.getPrototypeOf(this)),
+            this,
+            { attrs: { ...this.attrs } }
+        );
+    }
 }
 
 // Builder for void elements, which cannot contain child nodes
@@ -124,10 +134,12 @@ export class StandardElementBuilder<T extends string> extends ElementBuilder<T> 
     // Child nodes belonging to this element
     protected children: ElementChild[] = [];
 
-    // Adds child nodes to the container
+    // Appends child nodes to a new element instance
     append(...children: ElementChild[]): this {
-        appendChildren(this.children, children);
-        return this;
+        const clone = this.clone();
+
+        appendChildren(clone.children, children);
+        return clone;
     }
 
     // Renders the opening tag, children and closing tag
@@ -137,6 +149,13 @@ export class StandardElementBuilder<T extends string> extends ElementBuilder<T> 
             renderChildren(this.children) +
             renderClosingTag(this.tag)
         );
+    }
+
+    // Creates a new instance with an independent child collection
+    protected override clone(): this {
+        return Object.assign(super.clone(), {
+            children: [...this.children]
+        });;
     }
 }
 
