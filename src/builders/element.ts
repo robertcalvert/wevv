@@ -37,23 +37,7 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
 
     // Specifies one or more class names for an element
     class(...values: MaybeArray<string>[]): this {
-        // Collect valid class names into a flat array
-        const tokens: string[] = [];
-
-        // Recursively process each value
-        const add = (value: MaybeArray<string>): void => {
-            if (typeof value === "string") {
-                tokens.push(value);
-
-            } else if (Array.isArray(value)) {
-                value.forEach(add); // Recurse into nested arrays
-            }
-        };
-
-        // Process all the class values
-        values.forEach(add);
-
-        return this.attribute("class", tokens);
+        return this.attribute("class", this.flatten(...values));
     }
 
     // Sets an arbitrary HTML attribute
@@ -94,6 +78,27 @@ export abstract class ElementBuilder<T extends string> implements ElementNode {
             : value;
 
         return this;
+    }
+
+    // Flattens recursively nested values into a flat array
+    protected flatten<T>(...values: MaybeArray<T>[]): T[] {
+        // Collect valid values into a flat array
+        const items: T[] = [];
+
+        // Recursively process each value
+        const add = (value: MaybeArray<T>): void => {
+            if (Array.isArray(value)) {
+                value.forEach(add); // Recurse into nested arrays
+
+            } else if (value !== false && value != null) {
+                items.push(value);
+            }
+        };
+
+        // Process all the values
+        values.forEach(add);
+
+        return items;
     }
 
     // Renders the element
