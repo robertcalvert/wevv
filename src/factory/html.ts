@@ -15,6 +15,7 @@ import { InputBuilder } from "../builders/inputs.js";
 import { FormBuilder } from "../builders/form.js";
 import { ImageBuilder } from "../builders/media.js";
 import { ScriptBuilder } from "../builders/scripts.js";
+import { TableDataBuilder, TableHeaderBuilder } from "../builders/tables.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -61,6 +62,15 @@ export const w = {
     get ol() { return new OrderedListBuilder(); },
     get ul() { return new StandardElementBuilder("ul"); },
     get li() { return new ListItemBuilder(); },
+
+    // Tables
+    get table() { return new StandardElementBuilder("table"); },
+    get thead() { return new StandardElementBuilder("thead"); },
+    get tbody() { return new StandardElementBuilder("tbody"); },
+    get tfoot() { return new StandardElementBuilder("tfoot"); },
+    get tr() { return new StandardElementBuilder("tr"); },
+    get th() { return new TableHeaderBuilder; },
+    get td() { return new TableDataBuilder; },
 
     // Separators
     get br() { return new VoidElementBuilder("br"); },

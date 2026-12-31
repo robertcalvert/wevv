@@ -152,6 +152,43 @@ const html = userList(users).render();
 
 TypeScript handles the data, the logic and the markup. Wevv brings them together without introducing another abstraction.
 
+You can also build more structured layouts, such as data tables.
+
+```ts
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    role: "Admin" | "User" | "Editor";
+}
+
+const userRow = (user: User) =>
+    w.tr.append(
+        w.td.append(user.id),
+        w.td.append(user.name),
+        w.td.append(user.email),
+        w.td.append(user.role)
+    );
+
+const userTable = w.table
+    .class("user-table")
+    .append(
+        w.thead.append(
+            w.tr.append(
+                w.th.scope("col").append("ID"),
+                w.th.scope("col").append("Name"),
+                w.th.scope("col").append("Email"),
+                w.th.scope("col").append("Role")
+            )
+        ),
+        w.tbody.append(
+            users.map(userRow)
+        )
+    );
+
+const html = userTable.render()
+```
+
 ### Keep markup composable
 
 Wevv builders can be passed around, returned from functions and composed with other builders.
