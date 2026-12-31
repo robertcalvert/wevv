@@ -16,6 +16,7 @@ import { FormBuilder } from "../builders/form.js";
 import { ImageBuilder } from "../builders/media.js";
 import { ScriptBuilder } from "../builders/scripts.js";
 import { TableDataBuilder, TableHeaderBuilder } from "../builders/tables.js";
+import { ButtonBuilder } from "../builders/buttons.js";
 
 // Fluent HTML builder factory
 export const w = {
@@ -81,6 +82,9 @@ export const w = {
 
     // Inputs
     get input() { return new InputBuilder(); },
+
+    // Buttons
+    get button() { return new ButtonBuilder(); },
 
     // Media
     get img() { return new ImageBuilder(); },

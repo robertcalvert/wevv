@@ -14,6 +14,7 @@ export type { ImageLoadingType } from "./builders/media.js";
 export type { MetaName, MetaHttpEquiv } from "./builders/document.js";
 export type { Target } from "./builders/links.js"
 export type { TableHeaderScope } from "./builders/tables.js";
+export type { ButtonType } from "./builders/buttons.js";
 
 export { ElementBuilder, StandardElementBuilder, VoidElementBuilder } from "./builders/element.js"
 export { HtmlBuilder, MetaBuilder, BodyBuilder } from "./builders/document.js"
@@ -24,3 +25,4 @@ export { ListItemBuilder, OrderedListBuilder } from "./builders/lists.js"
 export { ImageBuilder } from "./builders/media.js"
 export { ScriptBuilder } from "./builders/scripts.js"
 export { TableHeaderBuilder, TableDataBuilder } from "./builders/tables.js";
+export { ButtonBuilder } from "./builders/buttons.js";
