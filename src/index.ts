@@ -22,7 +22,7 @@ export { FormBuilder } from "./builders/form.js"
 export { InputBuilder } from "./builders/inputs.js"
 export { AnchorBuilder, LinkBuilder } from "./builders/links.js"
 export { ListItemBuilder, OrderedListBuilder } from "./builders/lists.js"
-export { ImageBuilder } from "./builders/media.js"
+export { ImageBuilder, SvgBuilder } from "./builders/media.js"
 export { ScriptBuilder } from "./builders/scripts.js"
 export { TableHeaderBuilder, TableDataBuilder } from "./builders/tables.js";
 export { ButtonBuilder } from "./builders/buttons.js";

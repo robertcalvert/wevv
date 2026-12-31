@@ -13,7 +13,7 @@ import { AnchorBuilder, LinkBuilder } from "../builders/links.js";
 import { ListItemBuilder, OrderedListBuilder } from "../builders/lists.js";
 import { InputBuilder } from "../builders/inputs.js";
 import { FormBuilder } from "../builders/form.js";
-import { ImageBuilder } from "../builders/media.js";
+import { ImageBuilder, SvgBuilder } from "../builders/media.js";
 import { ScriptBuilder } from "../builders/scripts.js";
 import { TableDataBuilder, TableHeaderBuilder } from "../builders/tables.js";
 import { ButtonBuilder } from "../builders/buttons.js";
@@ -88,6 +88,7 @@ export const w = {
 
     // Media
     get img() { return new ImageBuilder(); },
+    get svg() { return new SvgBuilder(); },
 
     // Scripts
     get script() { return new ScriptBuilder(); },
